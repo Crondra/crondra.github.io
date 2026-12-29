@@ -1,103 +1,175 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crondra Studios</title>
-<meta name="description" content="Crondra Studios makes small, carefully crafted mobile games: Contraption Course and Roll & Goal.">
-<link rel="icon" href="contraption-course.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crondra Studios · Contraption Course &amp; Roll &amp; Goal</title>
+<meta name="description" content="Play Contraption Course on Android and Roll &amp; Goal on Android and iOS. Get the games, see screenshots, or contact Crondra Studios.">
+<meta property="og:title" content="Crondra Studios">
+<meta property="og:description" content="Build a path for a robot or roll the dice for a last-minute goal.">
+<meta property="og:image" content="https://crondra.github.io/contraption-course.png">
 <style>
-  :root {
-    --bg: #0f1e33;
-    --bg2: #16304f;
-    --card: #1b3a5e;
-    --line: #2d5684;
-    --text: #f6efe0;
-    --muted: #b9c6d8;
-    --gold: #ffcf4a;
-    --teal: #45d6e0;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    color: var(--text);
-    background: radial-gradient(1200px 600px at 50% -10%, #24507f 0%, var(--bg2) 40%, var(--bg) 100%);
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 16px 40px; }
-  header { text-align: center; margin-bottom: 40px; }
-  .studio { margin: 0; font-size: 2.4rem; letter-spacing: 0.02em; }
-  .studio span { color: var(--gold); }
-  .tagline { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; }
-  .games { display: grid; gap: 20px; }
-  .game {
-    display: flex; gap: 20px; align-items: flex-start;
-    padding: 22px; border-radius: 22px;
-    background: linear-gradient(180deg, var(--card), #17324f);
-    border: 2px solid var(--line);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  }
-  .icon {
-    flex: none; width: 96px; height: 96px; border-radius: 22px;
-    display: grid; place-items: center; font-size: 46px;
-    background: #0d2238; border: 2px solid var(--line); overflow: hidden;
-  }
-  .icon img { width: 100%; height: 100%; display: block; }
-  .game h2 { margin: 2px 0 4px; font-size: 1.45rem; }
-  .kind { margin: 0 0 8px; color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; }
-  .game p { margin: 0 0 14px; color: var(--muted); line-height: 1.55; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a {
-    padding: 7px 14px; border-radius: 999px; font-size: 0.92rem; text-decoration: none;
-    color: var(--text); background: #0d2238; border: 1px solid var(--line);
-  }
-  .links a:hover { border-color: var(--gold); color: var(--gold); }
-  footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.92rem; }
-  footer a { color: var(--gold); text-decoration: none; }
-  @media (max-width: 520px) {
-    .game { flex-direction: column; align-items: center; text-align: center; }
-    .links { justify-content: center; }
-  }
+@font-face{font-family:Nunito;src:url(Nunito.ttf) format('truetype');font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}
+body{--navy:#10263d;--cream:#fff8e8;--gold:#ffce59;margin:auto;max-width:1136px;padding:0 22px;color:var(--cream);background:radial-gradient(ellipse at 50% -20%,#24516a,transparent 70%),#081b2f;font:600 1rem/1.45 Nunito,system-ui,sans-serif;min-height:100vh}
+header,footer,.head,.actions,.bar,.policy{display:flex;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header{padding:32px 0 26px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.45rem,4.5vw,2.45rem);letter-spacing:-.05em;line-height:1.15}
+h1 span{color:var(--gold)}
+h1,h2,.install,button,summary{font-weight:900}
+a{color:inherit;text-underline-offset:4px}
+button,summary{font-family:inherit;font-size:inherit;cursor:pointer}
+button{background:none;color:inherit;border:0;padding:0}
+:focus-visible{outline:4px solid #eb562a;outline-offset:3px}
+#lang{padding:9px 14px;border:1px solid #85a4ba;border-radius:14px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{background:#fff5de;color:var(--navy);padding:25px;border-radius:28px;border:1px solid #fff6d8;box-shadow:0 7px 0 #030f1d55;display:flex;flex-direction:column;--accent:#ffc348;--deep:#855006}
+article+article{background:#e0f8ee;border-color:#b4e9d5;--accent:#6ae0b1;--deep:#135d4f}
+.head{gap:16px}
+.head img{width:clamp(74px,8vw,94px);border-radius:24%;box-shadow:0 4px 7px #06264133}
+h2{font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.07;letter-spacing:-.04em}
+.kind{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);font-weight:900;margin-bottom:4px}
+article>p{margin:18px 0;flex:1;font-size:1.08rem}
+.actions{gap:10px;flex-wrap:wrap}
+.install{flex:1;text-align:center;text-decoration:none;border-radius:14px;background:var(--navy);color:white;padding:14px 9px;white-space:nowrap;box-shadow:0 3px 0 #020e1b}
+.install:after{content:" ↗";color:var(--accent)}
+.install:hover{background:#254765}
+.watch{background:var(--accent);color:var(--navy);border-radius:14px;padding:14px 17px;box-shadow:0 3px 0 #a0690c}
+details{margin-top:22px}
+summary{padding:10px 0;color:var(--deep);font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.shots a{display:block;border-radius:10px;overflow:hidden}
+.shots img{width:100%;height:auto;aspect-ratio:9/16;display:block}
+.shots a:hover img{transform:scale(1.045)}
+.policy{padding-top:16px;border-top:1px solid #0d263926;margin-top:20px;flex-wrap:wrap;gap:9px 18px;font-size:.87rem}
+footer{color:#bad3e2;flex-wrap:wrap;padding:30px 0;font-size:.95rem}
+footer a{color:var(--cream)}
+dialog{background:#07172a;color:#fff;border:0;padding:12px;border-radius:18px;max-width:95vw;max-height:96dvh}
+dialog::backdrop{background:#030d1ded}
+.bar{padding:0 6px 10px}
+.bar button{font-size:1.15rem;min-height:44px;min-width:44px}
+#viewer img{display:block;max-height:76vh;max-width:85vw;margin:auto;border-radius:12px}
+#viewer video{display:block;width:min(86vw,960px);max-height:74vh}
+[hidden]{display:none!important}
+@media(max-width:840px){
+ body{max-width:580px;padding:0 14px}
+ main{grid-template-columns:1fr;gap:18px}
+ header{padding:21px 3px}
+ article{border-radius:22px;padding:18px}
+ article>p{font-size:1rem;margin:14px 0}
+ .head{gap:12px}.head img{width:66px}
+ .policy{margin-top:10px;padding-top:12px}
+ details{margin-top:12px}
+ footer{padding:23px 4px;justify-content:center}
+}
+@media(max-width:365px){.head img{width:51px}h2{font-size:1.3rem}.install,.watch{font-size:.9rem;padding:13px 8px}.kind{font-size:.69rem}}
 </style>
 </head>
 <body>
+<header><h1>Crondra <span>Studios</span></h1><button hidden id="lang" lang="tr">Türkçe</button></header>
 <main>
-  <header>
-    <h1 class="studio">Crondra <span>Studios</span></h1>
-    <p class="tagline">Small, carefully crafted mobile games.</p>
-  </header>
-
-  <section class="games">
-    <article class="game">
-      <div class="icon"><img src="contraption-course.png" alt="Contraption Course icon"></div>
-      <div>
-        <h2>Contraption Course</h2>
-        <p class="kind">CONSTRUCTION PUZZLES</p>
-        <p>Place springs, aim fans and set turntables, then press GO and watch your robot put your plan into action.</p>
-        <div class="links">
-          <a href="https://sites.google.com/view/contraption-course-privacy">Privacy policy</a>
-          <a href="https://sites.google.com/view/contraption-course-deletion">Data deletion</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="game">
-      <div class="icon" aria-hidden="true">⚽</div>
-      <div>
-        <h2>Roll &amp; Goal</h2>
-        <p class="kind">DICE FOOTBALL</p>
-        <p>Roll the dice, build your dream squad, and outwit your rivals in fast, luck-driven football matches.</p>
-        <div class="links">
-          <a href="https://sites.google.com/view/roll-and-goal-privacy-policy/">Privacy policy</a>
-          <a href="https://sites.google.com/view/roll-and-goal-terms-and-cond/">Terms of use</a>
-          <a href="https://sites.google.com/view/roll-and-goal-data-deletion/">Data deletion</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <footer>Crondra Studios · <a href="mailto:crondrastudios@gmail.com">crondrastudios@gmail.com</a></footer>
+<article id="contraption-course">
+<div class="head"><img src="contraption-course.png" alt=""><div><p class="kind" data-tr="Mantık bulmacaları">Logic puzzles</p><h2>Contraption Course</h2></div></div>
+<p data-tr="Yayı yerleştir, vantilatörü çevir ve BAŞLAT’a bas. Üç dünyada 500 bulmacayı çöz, robotunu bayrağa ulaştır.">Place a spring, aim a fan and press GO. Guide your robot to the flag in 500 puzzles across three worlds.</p>
+<div class="actions"><a class="install" href="https://play.google.com/store/apps/details?id=com.crondrastudios.contraptioncourse">Google Play</a><button class="watch" hidden data-tr="▶ Fragman">▶ Trailer</button></div>
+<details open><summary data-tr="Ekran görüntüleri">Screenshots</summary>
+<div class="shots">
+<a href="cc-1_jump.jpg"><img loading="lazy" src="cc-1_jump.jpg" alt="Jump over a pit" data-alt="Çukurun üzerinden atla"></a>
+<a href="cc-3_crate.jpg"><img loading="lazy" src="cc-3_crate.jpg" alt="Hold a gate open" data-alt="Kapıyı açık tut"></a>
+<a href="cc-5_portal.jpg"><img loading="lazy" src="cc-5_portal.jpg" alt="Travel through a portal" data-alt="Portaldan geç"></a>
+<a href="cc-8_story.jpg"><img loading="lazy" src="cc-8_story.jpg" alt="A robot and a sparrow" data-alt="Robot ve serçe"></a>
+</div></details>
+<div class="policy">
+<a href="https://sites.google.com/view/contraption-course-privacy" data-tr="Gizlilik politikası">Privacy policy</a>
+<a href="https://sites.google.com/view/contraption-course-deletion" data-tr="Veri silme">Data deletion</a>
+</div></article>
+<article id="roll-and-goal">
+<div class="head"><img src="roll-goal.png" alt=""><div><p class="kind" data-tr="Zar futbolu">Dice football</p><h2>Roll &amp; Goal</h2></div></div>
+<p data-tr="Kadronu kur, taktiğini seç ve zarları at. Son dakikada maçı çevirebilir misin?">Build your squad, pick your tactics and roll the dice. Can you turn the match around in the final minute?</p>
+<div class="actions"><a class="install" href="https://play.google.com/store/apps/details?id=com.crondrastudios.rollandgoal">Google Play</a><a class="install" href="https://apps.apple.com/app/id6784284288">App Store</a></div>
+<details open><summary data-tr="Ekran görüntüleri">Screenshots</summary>
+<div class="shots">
+<a href="rg-0.jpg"><img loading="lazy" src="rg-0.jpg" alt="Roll to play" data-alt="Zar at"></a>
+<a href="rg-1.jpg"><img loading="lazy" src="rg-1.jpg" alt="A late goal" data-alt="Son dakika golü"></a>
+<a href="rg-3.jpg"><img loading="lazy" src="rg-3.jpg" alt="Club roster" data-alt="Takım kadrosu"></a>
+<a href="rg-5.jpg"><img loading="lazy" src="rg-5.jpg" alt="Player collection" data-alt="Oyuncu koleksiyonu"></a>
+</div></details>
+<div class="policy">
+<a href="https://sites.google.com/view/roll-and-goal-privacy-policy/" data-tr="Gizlilik politikası">Privacy policy</a>
+<a href="https://sites.google.com/view/roll-and-goal-terms-and-cond/" data-tr="Kullanım koşulları">Terms of use</a>
+<a href="https://sites.google.com/view/roll-and-goal-data-deletion/" data-tr="Veri silme">Data deletion</a>
+</div></article>
 </main>
+<footer><span data-tr="Destek ve iletişim">Support &amp; contact</span><a href="mailto:crondrastudios@gmail.com">crondrastudios@gmail.com</a></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="bar"><button id="prev" aria-label="Previous">←</button><strong id="caption"></strong><button id="next" aria-label="Next">→</button><button id="close" data-tr="Kapat">Close</button></div><div id="media"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const viewer=$('viewer'),media=$('media'),watch=document.querySelector('.watch');
+const small=matchMedia('(max-width:840px)');
+if(small.matches) document.querySelectorAll('details').forEach(d=>d.open=false);
+function language(tr){
+  document.documentElement.lang=tr?'tr':'en';
+  $('lang').lang=tr?'en':'tr';
+  $('lang').textContent=tr?'English':'Türkçe';
+  document.querySelectorAll('[data-tr]').forEach(el=>{
+    el.dataset.en??=el.textContent;
+    el.textContent=tr?el.dataset.tr:el.dataset.en;
+  });
+  document.querySelectorAll('[data-alt]').forEach(im=>{
+    im.dataset.en??=im.alt;
+    im.alt=tr?im.dataset.alt:im.dataset.en;
+    if(im.closest('#contraption-course')){
+      const file=im.getAttribute('src').replace(/^tr-/, '');
+      const url=tr?'tr-'+file:file;
+      im.parentElement.setAttribute('href',url);
+      if(im.getAttribute('src')!==url) im.setAttribute('src',url);
+    }
+  });
+  $('prev').ariaLabel=tr?'Önceki':'Previous';
+  $('next').ariaLabel=tr?'Sonraki':'Next';
+}
+const preferred=new URLSearchParams(location.search).get('lang')||navigator.language;
+language(/^tr/i.test(preferred));
+$('lang').hidden=false;
+$('lang').onclick=()=>language(document.documentElement.lang!=='tr');
+let slides=[],index=0;
+function show(n){
+  index=(n+slides.length)%slides.length;
+  const im=slides[index].querySelector('img').cloneNode();
+  im.loading='eager';
+  media.replaceChildren(im);
+  $('caption').textContent=im.alt+' · '+(index+1)+' / '+slides.length;
+}
+if(typeof viewer.showModal==='function'){
+  document.querySelectorAll('.shots a').forEach(a=>a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    slides=[...a.parentNode.children];
+    $('prev').hidden=$('next').hidden=false;
+    show(slides.indexOf(a));viewer.showModal();
+  });
+  watch.hidden=false;
+  watch.onclick=()=>{
+    slides=[];
+    $('prev').hidden=$('next').hidden=true;
+    $('caption').textContent='Contraption Course · EN';
+    const vid=document.createElement('video');
+    vid.controls=vid.playsInline=true;
+    vid.src='contraption-course.mp4';
+    media.replaceChildren(vid);viewer.showModal();vid.play().catch(()=>{});
+  };
+  $('prev').onclick=()=>show(index-1);
+  $('next').onclick=()=>show(index+1);
+  $('close').onclick=()=>viewer.close();
+  viewer.onkeydown=e=>{
+    if(!slides.length)return;
+    if(e.key==='ArrowLeft')show(index-1);
+    if(e.key==='ArrowRight')show(index+1);
+  };
+  viewer.onclose=()=>{media.querySelector('video')?.pause();media.replaceChildren()};
+}
+</script>
 </body>
 </html>
