@@ -36,7 +36,6 @@ article>p{margin:18px 0;flex:1;font-size:1.08rem}
 .install{flex:1;text-align:center;text-decoration:none;border-radius:14px;background:var(--navy);color:white;padding:14px 9px;white-space:nowrap;box-shadow:0 3px 0 #020e1b}
 .install:after{content:" ↗";color:var(--accent)}
 .install:hover{background:#254765}
-.watch{background:var(--accent);color:var(--navy);border-radius:14px;padding:14px 17px;box-shadow:0 3px 0 #a0690c}
 details{margin-top:22px}
 summary{padding:10px 0;color:var(--deep);font-size:.95rem}
 .shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -51,7 +50,6 @@ dialog::backdrop{background:#030d1ded}
 .bar{padding:0 6px 10px}
 .bar button{font-size:1.15rem;min-height:44px;min-width:44px}
 #viewer img{display:block;max-height:76vh;max-width:85vw;margin:auto;border-radius:12px}
-#viewer video{display:block;width:min(86vw,960px);max-height:74vh}
 [hidden]{display:none!important}
 @media(max-width:840px){
  body{max-width:580px;padding:0 14px}
@@ -64,8 +62,7 @@ dialog::backdrop{background:#030d1ded}
  details{margin-top:12px}
  footer{padding:23px 4px;justify-content:center}
 }
-@media(max-width:485px){.watch{flex-basis:100%}}
-@media(max-width:365px){.head img{width:51px}h2{font-size:1.3rem}.install,.watch{font-size:.9rem;padding:13px 8px}.kind{font-size:.69rem}}
+@media(max-width:365px){.head img{width:51px}h2{font-size:1.3rem}.install{font-size:.9rem;padding:13px 8px}.kind{font-size:.69rem}}
 </style>
 </head>
 <body>
@@ -74,7 +71,7 @@ dialog::backdrop{background:#030d1ded}
 <article id="contraption-course">
 <div class="head"><img src="contraption-course.png" alt=""><div><p class="kind" data-tr="Mantık bulmacaları">Logic puzzles</p><h2>Contraption Course</h2></div></div>
 <p data-tr="Yayı yerleştir, vantilatörü çevir ve BAŞLAT’a bas. Üç dünyada 500 bulmacayı çöz, robotunu bayrağa ulaştır.">Place a spring, aim a fan and press GO. Guide your robot to the flag in 500 puzzles across three worlds.</p>
-<div class="actions"><a class="install" href="https://play.google.com/store/apps/details?id=com.crondrastudios.contraptioncourse">Google Play</a><a class="install" href="https://apps.apple.com/app/contraption-course-puzzles/id6827983504">App Store</a><button class="watch" hidden data-tr="▶ Fragman">▶ Trailer</button></div>
+<div class="actions"><a class="install" href="https://play.google.com/store/apps/details?id=com.crondrastudios.contraptioncourse">Google Play</a><a class="install" href="https://apps.apple.com/app/contraption-course-puzzles/id6827983504">App Store</a></div>
 <details open><summary data-tr="Ekran görüntüleri">Screenshots</summary>
 <div class="shots">
 <a href="cc-1_jump.jpg"><img loading="lazy" src="cc-1_jump.jpg" alt="Jump over a pit" data-alt="Çukurun üzerinden atla"></a>
@@ -107,7 +104,7 @@ dialog::backdrop{background:#030d1ded}
 <dialog id="viewer" aria-labelledby="caption"><div class="bar"><button id="prev" aria-label="Previous">←</button><strong id="caption"></strong><button id="next" aria-label="Next">→</button><button id="close" data-tr="Kapat">Close</button></div><div id="media"></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
-const viewer=$('viewer'),media=$('media'),watch=document.querySelector('.watch');
+const viewer=$('viewer'),media=$('media');
 const small=matchMedia('(max-width:840px)');
 if(small.matches) document.querySelectorAll('details').forEach(d=>d.open=false);
 function language(tr){
@@ -151,25 +148,14 @@ if(typeof viewer.showModal==='function'){
     $('prev').hidden=$('next').hidden=false;
     show(slides.indexOf(a));viewer.showModal();
   });
-  watch.hidden=false;
-  watch.onclick=()=>{
-    slides=[];
-    $('prev').hidden=$('next').hidden=true;
-    $('caption').textContent='Contraption Course · EN';
-    const vid=document.createElement('video');
-    vid.controls=vid.playsInline=true;
-    vid.src='contraption-course.mp4';
-    media.replaceChildren(vid);viewer.showModal();vid.play().catch(()=>{});
-  };
   $('prev').onclick=()=>show(index-1);
   $('next').onclick=()=>show(index+1);
   $('close').onclick=()=>viewer.close();
   viewer.onkeydown=e=>{
-    if(!slides.length)return;
     if(e.key==='ArrowLeft')show(index-1);
     if(e.key==='ArrowRight')show(index+1);
   };
-  viewer.onclose=()=>{media.querySelector('video')?.pause();media.replaceChildren()};
+  viewer.onclose=()=>media.replaceChildren();
 }
 </script>
 </body>
